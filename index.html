@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My First Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* =====================
+       CSS VARIABLES (theme)
+    ===================== */
+    :root {
+      --bg:       #fdf6ee;
+      --ink:      #1a1207;
+      --accent:   #d4622a;
+      --muted:    #8a7660;
+      --card-bg:  #ffffff;
+      --border:   #e8ddd0;
+      --radius:   12px;
+      --max-w:    860px;
+    }
+
+    /* =====================
+       RESET & BASE
+    ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    img { max-width: 100%; display: block; }
+
+    /* =====================
+       LAYOUT HELPERS
+    ===================== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* =====================
+       HEADER / NAV
+    ===================== */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    /* =====================
+       HERO SECTION
+    ===================== */
+    .hero {
+      padding: 5rem 1.5rem 4rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      width: fit-content;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      max-width: 14ch;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.6rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(212,98,42,.30);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      background: transparent;
+    }
+
+    /* =====================
+       SECTION SHARED
+    ===================== */
+    section {
+      padding: 4rem 1.5rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    section h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 0.6rem; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* =====================
+       ABOUT SECTION
+    ===================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      align-items: start;
+    }
+
+    .about-grid p { color: var(--muted); }
+
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .skills-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* =====================
+       PROJECTS SECTION
+    ===================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(0,0,0,.07);
+    }
+
+    .card-thumb {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .card-body { padding: 1.2rem; }
+    .card-body h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .card-body p  { font-size: 0.88rem; color: var(--muted); }
+
+    /* colour variants for card thumbnails */
+    .thumb-green  { background: #e8f5e9; }
+    .thumb-blue   { background: #e3f0fb; }
+    .thumb-yellow { background: #fff8e1; }
+
+    /* =====================
+       CONTACT SECTION
+    ===================== */
+    .contact-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    label { font-size: 0.85rem; font-weight: 500; }
+
+    input, textarea {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus { border-color: var(--accent); }
+
+    textarea { resize: vertical; min-height: 110px; }
+
+    /* =====================
+       FOOTER
+    ===================== */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* =====================
+       RESPONSIVE
+    ===================== */
+    @media (max-width: 600px) {
+      .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .nav-links   { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <nav>
+      <span class="logo">Alex Rivera</span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <span class="hero-tag">👋 Open to Work</span>
+    <h1>Building things for the web, one line at a time.</h1>
+    <p>Hi! I'm a beginner web developer learning HTML, CSS & JavaScript. This is my first personal website — welcome!</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">See my projects</a>
+      <a href="#contact"  class="btn btn-outline">Get in touch</a>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <p class="section-label">About me</p>
+    <h2>A little about myself</h2>
+
+    <div class="about-grid">
+      <div>
+        <p>I'm currently learning web development and enjoying every step of the journey. I love turning ideas into real things people can see and click.</p>
+        <p style="margin-top:1rem;">When I'm not coding I enjoy reading, music, and exploring my city.</p>
+      </div>
+      <div>
+        <p><strong>Technologies I'm learning:</strong></p>
+        <ul class="skills-list">
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+          <li>Git & GitHub</li>
+          <li>VS Code</li>
+          <li>Responsive Design</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <p class="section-label">Work</p>
+    <h2>My Projects</h2>
+
+    <div class="projects-grid">
+
+      <div class="card">
+        <div class="card-thumb thumb-green">🌿</div>
+        <div class="card-body">
+          <h3>Blog Layout</h3>
+          <p>A simple blog page built with only HTML & CSS. Practiced typography and spacing.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb thumb-blue">🌦️</div>
+        <div class="card-body">
+          <h3>Weather Card</h3>
+          <p>A stylish card component that displays weather information using flexbox.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb thumb-yellow">📝</div>
+        <div class="card-body">
+          <h3>To-Do List</h3>
+          <p>My first interactive project — add and check off tasks using JavaScript.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <p class="section-label">Say hello</p>
+    <h2>Get in Touch</h2>
+
+    <div class="contact-box">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Jane Doe"/>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jane@example.com"/>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Hi Alex, I'd love to connect…"></textarea>
+      </div>
+      <button class="btn btn-primary" style="align-self:flex-start"
+              onclick="alert('Thanks for your message! (Connect this to a real backend later 😄)')">
+        Send Message
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>Made with ❤️ and lots of coffee · &copy; 2026 Alex Rivera</p>
+  </footer>
+
+</body>
+</html>
